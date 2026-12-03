@@ -1,0 +1,28 @@
+# Lean 4 / Lake build artifacts and Mathlib cache
+lean/.lake/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# LaTeX intermediate files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+
+# Local working notes / audit scratch
+VERIFICATION_REPORT.md
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

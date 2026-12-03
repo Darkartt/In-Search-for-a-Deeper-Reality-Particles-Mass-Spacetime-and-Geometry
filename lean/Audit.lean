@@ -1,0 +1,72 @@
+import GravityVerification
+
+/-!
+# Tier 1 Formal Axiom Audit (`lean/Audit.lean`)
+
+Prints the exact axiom dependencies of EVERY theorem formalized in Tier 1.
+Requirement: ONLY standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`)
+may appear. ZERO `sorryAx`, ZERO custom axioms, ZERO `Lean.ofReduceBool` / `native_decide`.
+-/
+
+-- Module 1: Potential.lean
+#print axioms GravityVerification.Potential.scalarPotential_zero
+#print axioms GravityVerification.Potential.potential_completion_of_square
+#print axioms GravityVerification.Potential.potential_bounded_below
+#print axioms GravityVerification.Potential.potential_nonneg_of_sufficient
+#print axioms GravityVerification.Potential.potential_unique_global_min_sufficient
+#print axioms GravityVerification.Potential.potential_unique_global_min_sharper
+#print axioms GravityVerification.Potential.potential_false_vacuum_counterexample
+
+-- Module 2: CausalityAndSpectrum.lean
+#print axioms GravityVerification.CausalityAndSpectrum.diag_ghost_freedom
+#print axioms GravityVerification.CausalityAndSpectrum.diag_causality_iff
+#print axioms GravityVerification.CausalityAndSpectrum.diag_conformal_unit_speed
+#print axioms GravityVerification.CausalityAndSpectrum.eta_isSymm
+#print axioms GravityVerification.CausalityAndSpectrum.eta_mul_eta
+#print axioms GravityVerification.CausalityAndSpectrum.M_tensor_isHermitian
+#print axioms GravityVerification.CausalityAndSpectrum.g_tilde_inv_isHermitian
+#print axioms GravityVerification.CausalityAndSpectrum.M_tensor_quad_eq
+#print axioms GravityVerification.CausalityAndSpectrum.M_tensor_quad_bound
+#print axioms GravityVerification.CausalityAndSpectrum.op_norm_bound_ghost_free_and_spatial_pd
+#print axioms GravityVerification.CausalityAndSpectrum.op_norm_bound_preserves_lorentzian_signature
+#print axioms GravityVerification.CausalityAndSpectrum.Delta_off_isSymm
+#print axioms GravityVerification.CausalityAndSpectrum.Delta_off_opNorm
+#print axioms GravityVerification.CausalityAndSpectrum.g_tilde_inv_Delta_off
+#print axioms GravityVerification.CausalityAndSpectrum.off_diagonal_threshold_degeneracy_and_flip
+#print axioms GravityVerification.CausalityAndSpectrum.off_diagonal_superluminal_inside_bound
+#print axioms GravityVerification.CausalityAndSpectrum.g_tilde_null_cone_iff
+#print axioms GravityVerification.CausalityAndSpectrum.diag_plus_off_transverse_causality_iff
+
+-- Module 3: DecayWidth.lean
+#print axioms GravityVerification.DecayWidth.Z_pos
+#print axioms GravityVerification.DecayWidth.Zs_pos
+#print axioms GravityVerification.DecayWidth.decay_width_ratio_sq_exact_poly
+#print axioms GravityVerification.DecayWidth.decay_width_dimless_ratio_sq_exact_poly
+#print axioms GravityVerification.DecayWidth.decay_width_ratio_sq_from_rescaling
+#print axioms GravityVerification.DecayWidth.decay_width_dimless_ratio_sq_from_rescaling
+#print axioms GravityVerification.DecayWidth.decay_width_first_order_deriv
+#print axioms GravityVerification.DecayWidth.decay_width_dimless_first_order_deriv
+#print axioms GravityVerification.DecayWidth.decay_width_strict_suppression
+
+-- Module 4: Horizons.lean
+#print axioms GravityVerification.Horizons.schwarzschild_surface_gravity_cancellation
+#print axioms GravityVerification.Horizons.g_EF_mul_inv
+#print axioms GravityVerification.Horizons.g_tilde_EF_inv_static_eq
+#print axioms GravityVerification.Horizons.g_tilde_EF_static_mul_inv
+#print axioms GravityVerification.Horizons.ef_surface_gravity_cancellation_arbitrary_b
+#print axioms GravityVerification.Horizons.ef_symmetry_iff
+#print axioms GravityVerification.Horizons.g_tilde_EF_inv_horizon_general
+#print axioms GravityVerification.Horizons.dynamical_trapping_horizon_shift
+#print axioms GravityVerification.Horizons.horizon_light_cone_inclusions_iff
+#print axioms GravityVerification.Horizons.horizon_null_ray_slopes_first_order
+#print axioms GravityVerification.Horizons.stationary_nonstatic_surface_gravity_counterexample
+#print axioms GravityVerification.Horizons.g_tilde_EF_inv_general_eq
+#print axioms GravityVerification.Horizons.stationary_zero_flux_surface_gravity_exact
+
+-- Module 5: ReggeWheeler.lean
+#print axioms GravityVerification.ReggeWheeler.conformal_vanishing_deltaV_massless
+#print axioms GravityVerification.ReggeWheeler.conformal_vanishing_U_massless
+#print axioms GravityVerification.ReggeWheeler.conformal_massive_deltaV_eq
+#print axioms GravityVerification.ReggeWheeler.deltaV_vanishes_at_horizon
+#print axioms GravityVerification.ReggeWheeler.Dstar_Dstar_expand
+#print axioms GravityVerification.ReggeWheeler.low_frequency_s_wave_antiderivative

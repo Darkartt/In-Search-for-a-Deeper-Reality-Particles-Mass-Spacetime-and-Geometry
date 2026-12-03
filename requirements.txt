@@ -1,0 +1,4 @@
+sympy>=1.14
+scipy>=1.17
+numpy>=2.0
+pytest>=8.0

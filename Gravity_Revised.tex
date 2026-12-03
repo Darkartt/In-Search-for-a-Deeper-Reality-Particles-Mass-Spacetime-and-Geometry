@@ -1,0 +1,457 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{fontspec}
+\usepackage{lmodern}
+\usepackage[hidelinks,
+  pdftitle={In Search for a Deeper Reality: Particles, Mass, Spacetime, and Geometry},
+  pdfauthor={Velislav Tsvetanov}
+]{hyperref}
+
+\titleformat*{\section}{\Large\bfseries\raggedright}
+\titleformat*{\subsection}{\large\bfseries\raggedright}
+\renewcommand{\familydefault}{\sfdefault}
+
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.2em}
+\emergencystretch=1em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\title{\textbf{In Search for a Deeper Reality: Particles, Mass,\\Spacetime, and Geometry}}
+\author{Velislav Tsvetanov\\[0.2em]\small Independent Researcher}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This paper develops a toy effective framework in which particles are modeled as stable or metastable field configurations whose persistence is governed by a Euclidean geometric fit functional obtained by Wick rotation of a covariant Lorentzian action. Kinetic inertia is interpreted as effective resistance of a configuration to deformation against an underlying dynamical tensor field $G_{\mu\nu}$, while macroscopic spacetime $g_{\mu\nu} = \Pi_{\mathrm{IR}}(G)_{\mu\nu}$ emerges through a linear, idempotent coarse-graining projection. The model includes chain-rule back-reaction dynamics that recover Einstein's equations in the decoupled limit, a ghost-free quadratic tensor mismatch functional coupled universally to matter, and a separation between macroscopic coarse-graining and observer-dependent causal horizons. For static, spherically symmetric Killing horizons with regular mismatch (and more generally stationary spherically symmetric horizons with $\Delta^r{}_v = \mathcal{O}(f^2)$), the Hawking temperature $T_H = \hbar\kappa_0/(2\pi c k_B)$ is preserved identically, whereas the low-frequency $s$-wave absorption cross-section shifts to $\sigma_{\mathrm{abs}}(\omega \to 0) = A_H(1 + \lambda\epsilon_H^2)$. In a minimal two-field scalar decay sector, curvature-sourced mismatch induces a clock-independent $\mathcal{O}(\lambda)$ shift in particle decay widths. Standard quantum field theory in curved spacetime is recovered exactly as $\lambda \to 0$.
+\end{abstract}
+
+\section{Introduction}
+
+Modern physics describes matter through quantum field theory (QFT) and gravity through general relativity (GR). In QFT, particles arise as excitations of underlying fields, while in GR gravity is encoded by spacetime geometry sourced by energy and momentum. Standard results in curved-spacetime QFT show that particle notions are not absolute, but depend on the observer and the background geometry~\cite{BirrellDavies,Wald}.
+
+The goal of this paper is not to replace established physics, but to organize these facts into a minimal conceptual model. The central idea is that there may exist a deeper dynamical geometric layer $G_{\mu\nu}$ from which both the effective spacetime metric $g_{\mu\nu}$ and small corrections to particle stability and inertia emerge. The model is formulated as a perturbative toy theory controlled by a nonnegative parameter $\lambda \ge 0$, so that every new ingredient can be checked directly against standard QFT in curved spacetime in the limit $\lambda \to 0$.
+
+Throughout, we use Lorentzian signature $(-,+,+,+)$ and natural units ${\hbar = c = k_B = 1}$, restoring explicit constants in thermodynamic temperatures.
+
+\section{Motivation}
+
+Three facts motivate the construction, alongside related proposals in which gravitational dynamics is treated as emergent or thermodynamic~\cite{Verlinde,Jacobson}. First, stable and metastable configurations in classical and quantum field theory are selected by extremizing an action or Euclidean effective functional, with local stability governed by the positivity of the second variation. Second, observer-dependent particle content is a standard feature of QFT in curved spacetime~\cite{BirrellDavies,Wald}. Third, particle creation occurs in accelerated, time-dependent, or horizon-bearing backgrounds, as in the Unruh effect~\cite{Unruh1976}, Hawking radiation~\cite{Hawking1975}, and analogue gravity systems~\cite{Unruh1981,Barcelo}.
+
+These observations suggest viewing particle persistence as geometric compatibility between a field configuration and an underlying protometric $G_{\mu\nu}$, while decay-width shifts and horizon radiation reflect either reduced compatibility or tracing over degrees of freedom removed by coarse-graining and causal horizons. The sections below formulate this idea explicitly.
+
+\section{Toy Model Definition, Euclidean Correspondence, and Back-Reaction}\label{sec:toy}
+
+Let $\phi(x)$ denote a matter field (or multiplet of fields, such as the scalar decay sector $(\Phi,\chi)$ in Section~\ref{sec:concrete}) on an emergent four-dimensional spacetime with Lorentzian signature $(-,+,+,+)$ and smooth, non-degenerate metric $g_{\mu\nu}$. Introduce a covariant symmetric tensor structure $G_{\mu\nu}$ (which need not itself be invertible) together with a linear, idempotent coarse-graining projection $\Pi_{\mathrm{IR}}$ (${\Pi_{\mathrm{IR}}^2 = \Pi_{\mathrm{IR}}}$) that separates the macroscopic metric from the residual kernel mismatch:
+\begin{equation}\label{eq:proj}
+g_{\mu\nu} = \Pi_{\mathrm{IR}}(G)_{\mu\nu}, \qquad \Delta_{\mu\nu} \equiv G_{\mu\nu} - g_{\mu\nu} = (1 - \Pi_{\mathrm{IR}})(G)_{\mu\nu} \in \ker(\Pi_{\mathrm{IR}}).
+\end{equation}
+Because the symmetric-tensor bundle $S^2 T^*M$ is irreducible under $GL(4,\mathbb{R})$, a nontrivial fiberwise linear, diffeomorphism-covariant idempotent $\Pi_{\mathrm{IR}}$ cannot act on a single copy of $S^2 T^*M$ alone; instead, it acts on an extended bundle $S^2 T^*M \oplus E_{\mathrm{ker}}$, projecting onto the full macroscopic metric bundle $S^2 T^*M$ while isolating hidden symmetric tensor modes $\Delta_{\mu\nu} \in E_{\mathrm{ker}}$. Alternatively, $\Pi_{\mathrm{IR}}$ may be viewed as an approximately linear, idempotent nonlocal coarse-graining map defined around a background metric, in which case diffeomorphism covariance is approximate and the metric field equations below hold modulo $\ker(\Pi_{\mathrm{IR}}^\dagger)$.
+
+\subsection{Lorentzian Action and Euclidean Fit Functional}
+
+In Lorentzian signature, we define the total dynamical action as
+\begin{equation}\label{eq:Stot}
+S_{\mathrm{tot}}[\phi, G] = S_{\mathrm{eff}}[\phi, g] - \lambda\,\mathcal{D}_L[\phi; G, g] + S_{\mathrm{deep}}[G], \qquad g_{\mu\nu} = \Pi_{\mathrm{IR}}(G)_{\mu\nu},
+\end{equation}
+where $S_{\mathrm{eff}}[\phi, g]$ is the usual curved-spacetime matter action, $\lambda \ge 0$ controls departures from standard physics, $\mathcal{D}_L[\phi; G, g]$ is the Lorentzian kinematic mismatch functional, and $S_{\mathrm{deep}}[G]$ provides the intrinsic dynamics of $G_{\mu\nu}$.
+
+Under Wick rotation $t = -i\tau$ (with $i S_{\mathrm{tot}} \mapsto -\mathcal{F}_{\mathrm{tot}}$ and Euclidean signature $(+,+,+,+)$), Eq.~\eqref{eq:Stot} maps to the bounded-below Euclidean fit functional used for the stability conditions of Sections~\ref{sec:stable} and~\ref{sec:mass}:
+\begin{equation}\label{eq:Ftot}
+\mathcal{F}_{\mathrm{tot}}[\phi, G_E] \equiv S_{E,\mathrm{tot}}[\phi, G_E] = S_{E,\mathrm{eff}}[\phi, g_E] + \lambda\,\mathcal{D}_E[\phi; G_E, g_E] + S_{E,\mathrm{deep}}[G_E],
+\end{equation}
+where $\mathcal{D}_E[\phi; G_E, g_E] \ge 0$ holds for static configurations ($\Delta_{0i} = 0$) or real Euclidean continuations $\Delta_E$, vanishing if and only if $\phi$ is maximally compatible with $G_E$ ($\Delta_E{}^\mu{}_\nu\partial_\mu\phi = 0$ in Section~\ref{sec:concrete}). The minus sign on $-\lambda\mathcal{D}_L$ in Eq.~\eqref{eq:Stot} matches the kinetic sign of $S_{\mathrm{eff}}$ in $(-,+,+,+)$ signature, so both kinetic contributions rotate to positive terms in Eq.~\eqref{eq:Ftot}.
+
+\subsection{Back-Reaction and Recovery of General Relativity}
+
+Because $g_{\mu\nu} = \Pi_{\mathrm{IR}}(G)_{\mu\nu}$ depends functionally on $G_{\mu\nu}$, varying Eq.~\eqref{eq:Stot} with respect to $G_{\rho\sigma}(x)$ introduces a chain-rule term alongside the direct mismatch variation:
+\begin{equation}\label{eq:backreaction}
+\begin{split}
+\frac{\delta S_{\mathrm{deep}}[G]}{\delta G_{\rho\sigma}(x)}
+&+ \int d^4y\,\biggl(\frac{1}{2}\sqrt{-g}\,T^{\mu\nu}(y) - \lambda\,\frac{\delta \mathcal{D}_L[\phi; G, g]}{\delta g_{\mu\nu}(y)}\biggr|_{G}\biggr)\frac{\delta \Pi_{\mathrm{IR}}(G)_{\mu\nu}(y)}{\delta G_{\rho\sigma}(x)} \\
+&- \lambda\,\frac{\delta \mathcal{D}_L[\phi; G, g]}{\delta G_{\rho\sigma}(x)}\biggr|_{g} = 0,
+\end{split}
+\end{equation}
+where $T^{\mu\nu} \equiv \frac{2}{\sqrt{-g}}\frac{\delta S_{\mathrm{eff}}}{\delta g_{\mu\nu}}$ is the Hilbert stress-energy tensor ($T^{00} \ge 0$ in $(-,+,+,+)$ signature). In Euclidean signature, $\delta\mathcal{F}_{\mathrm{tot}}/\delta G_{E,\rho\sigma}(x) = 0$ gives the analogous stationarity equation:
+\begin{equation}\label{eq:backreaction-E}
+\begin{split}
+\frac{\delta S_{E,\mathrm{deep}}[G_E]}{\delta G_{E,\rho\sigma}(x)}
+&+ \int d^4y_E\,\biggl(\frac{\delta S_{E,\mathrm{eff}}[\phi, g_E]}{\delta g_{E,\mu\nu}(y_E)} + \lambda\,\frac{\delta \mathcal{D}_E[\phi; G_E, g_E]}{\delta g_{E,\mu\nu}(y_E)}\biggr|_{G_E}\biggr)\frac{\delta \Pi_{\mathrm{IR}}(G_E)_{\mu\nu}(y_E)}{\delta G_{E,\rho\sigma}(x)} \\
+&+ \lambda\,\frac{\delta \mathcal{D}_E[\phi; G_E, g_E]}{\delta G_{E,\rho\sigma}(x)}\biggr|_{g_E} = 0.
+\end{split}
+\end{equation}
+
+Since $\Pi_{\mathrm{IR}}$ is linear and idempotent, an arbitrary variation splits as $\delta g = \Pi_{\mathrm{IR}}(\delta G)$ and ${\delta\Delta = (1 - \Pi_{\mathrm{IR}})(\delta G)}$. Equation~\eqref{eq:backreaction} therefore separates into projected IR and kernel equations:
+\begin{equation}\label{eq:split}
+\Pi_{\mathrm{IR}}^\dagger\biggl[\frac{\delta S_{\mathrm{deep}}}{\delta g}\biggr|_{\Delta} + \frac{1}{2}\sqrt{-g}\,T - \lambda\,\frac{\delta \mathcal{D}_L}{\delta g}\biggr|_{\Delta}\biggr] = 0, \qquad
+(1 - \Pi_{\mathrm{IR}})^\dagger\biggl[\frac{\delta S_{\mathrm{deep}}}{\delta\Delta}\biggr|_{g} - \lambda\,\frac{\delta \mathcal{D}_L}{\delta\Delta}\biggr|_{g}\biggr] = 0.
+\end{equation}
+Splitting the deep action as $S_{\mathrm{deep}}[G] = S_{\mathrm{EH}}[g] + S_{\mathrm{ker}}[\Delta, g]$, with
+\begin{equation}\label{eq:SEH}
+S_{\mathrm{EH}}[g] = \frac{1}{16\pi G_N}\int d^4x\,\sqrt{-g}\,(R[g] - 2\Lambda),
+\end{equation}
+and defining the kernel and mismatch stress-energy tensors
+\begin{equation}\label{eq:Tker-TD}
+T_{\mathrm{ker}}^{\mu\nu} \equiv \frac{2}{\sqrt{-g}}\left.\frac{\delta S_{\mathrm{ker}}}{\delta g_{\mu\nu}}\right|_{\Delta}, \qquad
+T_{\mathcal{D}}^{\mu\nu} \equiv -\frac{2}{\sqrt{-g}}\left.\frac{\delta \mathcal{D}_L}{\delta g_{\mu\nu}}\right|_{\Delta},
+\end{equation}
+the IR equation in~\eqref{eq:split} yields the pointwise Einstein equation whenever $\Pi_{\mathrm{IR}}$ projects onto the full metric bundle $S^2 T^*M$ (so that $\Pi_{\mathrm{IR}}^\dagger$ is surjective onto local metric variations):
+\begin{equation}\label{eq:Einstein}
+G^{\mu\nu} + \Lambda g^{\mu\nu} = 8\pi G_N\left(T^{\mu\nu} + T_{\mathrm{ker}}^{\mu\nu}\right) + \mathcal{O}(\lambda).
+\end{equation}
+Einstein's equations are recovered identically when $\lambda \to 0$ and $\Delta_{\mu\nu} \to 0$, while non-trivial configurations $\Delta_{\mu\nu} \in \ker(\Pi_{\mathrm{IR}})$ gravitate through $T_{\mathrm{ker}}^{\mu\nu}$ without coupling directly to electromagnetic fields. In the diffeomorphism-covariant extended-bundle formulation, invariance of $S_{\mathrm{tot}}$ enforces total covariant conservation $\nabla_\mu(T^{\mu\nu} + T_{\mathrm{ker}}^{\mu\nu} + \lambda T_{\mathcal{D}}^{\mu\nu}) = 0$ on-shell via the contracted Bianchi identity, whereas $\nabla_\mu T^{\mu\nu} = \mathcal{O}(\lambda)$ reflects energy--momentum exchange between matter and $\Delta_{\mu\nu}$. By contrast, for a background-defined nonlocal coarse-graining projection, Eq.~\eqref{eq:Einstein} holds only modulo $\ker(\Pi_{\mathrm{IR}}^\dagger)$ and diffeomorphism covariance is approximate.
+
+\section{Stable Modes and Fit Energy}\label{sec:stable}
+
+In the Euclidean formulation of Eq.~\eqref{eq:Ftot}, a configuration $\phi_0$ is stationary and locally stable against compactly supported perturbations (or perturbations with vanishing boundary terms at Euclidean infinity) when
+\begin{equation}\label{eq:stability}
+\left.\frac{\delta \mathcal{F}_{\mathrm{tot}}}{\delta\phi}\right|_{\phi_0} = 0, \qquad \left.\frac{\delta^2 \mathcal{F}_{\mathrm{tot}}}{\delta\phi^2}\right|_{\phi_0} > 0.
+\end{equation}
+In this picture, the nonnegative term $\lambda\mathcal{D}_E[\phi; G_E, g_E]$ acts as a geometric fit energy. Condition~\eqref{eq:stability} guarantees local stability; global minimality of the trivial vacuum requires in addition that interaction couplings satisfy the potential stability bounds detailed in Section~\ref{sec:concrete}, outside which $\phi_0$ is a metastable local minimum that decays through interaction vertices in $S_{\mathrm{eff}}$ or tunneling. Directly unstable modes arise whenever the background $G_E$ drives one or more eigenvalues of the second variation non-positive.
+
+\section{Kinetic Inertia and Resistance to Deformation}\label{sec:mass}
+
+Expanding the Euclidean fit functional~\eqref{eq:Ftot} to second order around a stable mode $\phi_0$ for perturbations $\delta\phi$ of compact support (or vanishing sufficiently fast at Euclidean infinity so that boundary terms from integration by parts vanish) gives
+\begin{equation}\label{eq:F-expand}
+\mathcal{F}_{\mathrm{tot}}[\phi_0 + \delta\phi, G_E] = \mathcal{F}_{\mathrm{tot}}[\phi_0, G_E] + \frac{1}{2}\langle \delta\phi, \hat{K}\delta\phi \rangle + \mathcal{O}(\delta\phi^3),
+\end{equation}
+where $\hat{K} = \left.\delta^2 \mathcal{F}_{\mathrm{tot}}/\delta\phi^2\right|_{\phi_0}$ is the self-adjoint Hessian operator. For the quadratic mismatch model in Section~\ref{sec:concrete}, the Hessian around $\phi_0 = 0$ takes the covariant form
+\begin{equation}\label{eq:Hessian}
+\hat{K} = -\nabla_{E,\mu}\!\left[\left(g_E^{\mu\nu} + \lambda M_E^{\mu\nu}\right)\nabla_{E,\nu}\right] + m_0^2,
+\end{equation}
+with positive-semidefinite $M_E^{\mu\nu} = \Delta_E{}^\mu{}_\rho g_E^{\rho\sigma} \Delta_E{}^\nu{}_\sigma$ for real Euclidean $\Delta_E$. For any nonzero perturbation $\delta\phi$ with vanishing boundary terms and any $\lambda \ge 0$, $\langle\delta\phi, \hat{K}\delta\phi\rangle > 0$ (assuming $m_0 > 0$, or nonzero gradient if $m_0 = 0$).
+
+It is important to distinguish the kinetic inertia appearing in $\hat{K}$ from the physical pole rest energy. The eigenvalues of the derivative part of $\hat{K}$ determine the Euclidean kinetic stiffness---the energetic cost of deforming a configuration against $g_E^{\mu\nu}$ and $M_E^{\mu\nu}$. In a locally inertial frame with temporal mismatch $\Delta^0{}_0 = \epsilon_0$, the kinetic inertia increases by $Z = 1 + \lambda\epsilon_0^2$, which increases the resistance of the field to temporal acceleration while lowering the canonically normalized pole rest energy to $m_{\mathrm{eff}} = m_0/\sqrt{Z}$ (Section~\ref{sec:concrete}), in direct analogy with a harmonic oscillator whose oscillation frequency $\omega = \sqrt{k/M}$ decreases as its inertial mass $M$ increases at fixed restoring stiffness $k$.
+
+\section{Known Limits}
+
+When $\lambda \to 0$, Eq.~\eqref{eq:Stot} reduces to $S_{\mathrm{tot}} \to S_{\mathrm{eff}}[\phi, g] + S_{\mathrm{deep}}[G]$. Matter decouples from the mismatch tensor $\Delta_{\mu\nu}$ while continuing to source gravity through Eq.~\eqref{eq:Einstein}, restoring ordinary QFT in curved spacetime~\cite{BirrellDavies,Wald}.
+
+\subsection{Observer Dependence}
+
+In curved or accelerated frames, particle definitions depend on the mode decomposition. Two complete orthonormal mode bases $\{u_k\}$ and $\{\tilde{u}_k\}$ are related by a Bogoliubov transformation,
+\begin{equation}\label{eq:bogoliubov}
+\tilde{u}_k = \sum_j \left(\alpha_{kj} u_j + \beta_{kj} u_j^*\right),
+\end{equation}
+obeying $\sum_j(\alpha_{kj}\alpha_{lj}^* - \beta_{kj}\beta_{lj}^*) = \delta_{kl}$ and $\sum_j(\alpha_{kj}\beta_{lj} - \beta_{kj}\alpha_{lj}) = 0$. Nonzero $\beta_{kj}$ imply particle creation or mixing in one basis relative to the other.
+
+\subsection{Unruh-Like Response}
+
+For an accelerated observer with proper acceleration $a$ in flat spacetime, the standard Unruh temperature is~\cite{Unruh1976}
+\begin{equation}\label{eq:Unruh}
+T_U = \frac{\hbar a}{2\pi c k_B}.
+\end{equation}
+In flat vacuum with $\Delta_{\mu\nu} = 0$, the mismatch term vanishes and the exact thermal response $\mathcal{R}_0(\omega)$ is preserved. In the presence of a weak background mismatch $\Delta_{\mu\nu} \neq 0$, the Wightman function receives an $\mathcal{O}(\lambda)$ correction, giving a perturbatively modified detector response
+\begin{equation}\label{eq:Unruh-pert}
+\mathcal{R}(\omega) = \mathcal{R}_0(\omega)\left[1 + \lambda f_U(\omega, a; \Delta)\right] + \mathcal{O}(\lambda^2),
+\end{equation}
+valid in the perturbative regime $|\lambda f_U(\omega, a; \Delta)| \ll 1$, where $f_U$ vanishes as $\Delta_{\mu\nu} \to 0$. In general, $f_U$ need not be uniformly bounded as $\omega \to \infty$, since any $\mathcal{O}(\lambda)$ shift in the effective limiting speed $c_{\mathrm{eff}}$ or effective Unruh temperature induces a correction that grows linearly with $\omega$ in the high-frequency Wien tail.
+
+\section{A Measurable Correction in Analogue Gravity}\label{sec:analogue}
+
+In analogue gravity systems, such as acoustic black holes in Bose--Einstein condensates or transonic fluid flows~\cite{Unruh1981,Barcelo}, the macroscopic acoustic metric $g_{\mu\nu}$ arises as a hydrodynamic coarse-graining of an underlying microscopic medium, mirroring the projection~\eqref{eq:proj}. Perturbative departures from exact hydrodynamic decoupling can be parameterized as a fractional deviation in the Bogoliubov spectrum:
+\begin{equation}\label{eq:analogue}
+\frac{\delta|\beta_k|^2}{|\beta_k^{(0)}|^2} = \lambda f_\beta(k; a(t), \kappa_0, \mathcal{R}) + \mathcal{O}(\lambda^2),
+\end{equation}
+where $\kappa_0$ is the background surface gravity and $\mathcal{R}$ denotes local curvature invariants.
+
+\section{Black Holes, Horizons, and the Factorized Projection Map}\label{sec:bh}
+
+\subsection{Separation of Coarse-Graining and Causal Horizons}
+
+To preserve smooth horizon geometry and the Einstein Equivalence Principle while recovering ${T_H = \hbar\kappa_0/(2\pi c k_B)}$ as $\lambda \to 0$~\cite{Hawking1975}, the description seen by an exterior observer must separate two distinct projections rather than invoking a pointwise rank collapse of $g_{\mu\nu}$.
+
+First, the covariant coarse-graining map $\Pi_{\mathrm{IR}}$ of Eq.~\eqref{eq:proj} extracts $g_{\mu\nu} = \Pi_{\mathrm{IR}}(G)_{\mu\nu}$ and leaves the residual kernel $\Delta_{\mu\nu} \in \ker(\Pi_{\mathrm{IR}})$. The macroscopic metric $g_{\mu\nu}$ remains smooth and non-degenerate ($\det g < 0$) across any horizon, so freely falling observers experience locally flat spacetime without a pointwise singularity.
+
+Second, for a stationary exterior observer following a timelike Killing vector $\xi^\mu$, the Killing horizon $\mathcal{H}$ is the null hypersurface where the Killing lapse $N \equiv \sqrt{-\xi^\mu\xi_\mu}$ vanishes, with surface gravity $\kappa_0$ defined by $\xi^\nu\nabla_\nu\xi^\mu = \kappa_0\xi^\mu$ on $\mathcal{H}$. What degenerates at $\mathcal{H}$ is the exterior observer's Killing-time projection $\Pi_{\mathcal{O}}$, which infinitely redshifts modes and restricts access to the interior Hilbert space $\mathcal{H}_{\mathrm{int}}$, rather than the invertibility of $g_{\mu\nu}$.
+
+\subsection{Protection of Static Hawking Temperature}\label{sec:hawking}
+
+Consider a static, spherically symmetric emergent metric
+\begin{equation}\label{eq:static-metric}
+ds_g^2 = -f(r)\,dt^2 + \frac{dr^2}{f(r)} + r^2\left(d\theta^2 + \sin^2\theta\,d\varphi^2\right),
+\end{equation}
+with a simple horizon at $f(r_H) = 0$ and surface gravity $\kappa_0 = \frac{1}{2}f'(r_H)$. By staticity ($t \to -t$ reflection invariance) and spherical symmetry, $\Delta_{tr} = 0$ and the mixed mismatch tensor is diagonal:
+\begin{equation}\label{eq:Delta-diag}
+\Delta^\mu{}_\nu = \operatorname{diag}\!\left(\epsilon_t(r), \epsilon_r(r), \epsilon_\Omega(r), \epsilon_\Omega(r)\right),
+\end{equation}
+with $\epsilon_a(r) \to 0$ faster than $r^{-1/2}$ and $r\,d(\epsilon_r^2)/dr \to 0$ as $r \to \infty$. Transforming to horizon-regular ingoing Eddington--Finkelstein coordinates $(v, r)$ via $dv = dt + dr/f(r)$ gives $\Delta_{vv} = -f(r)\epsilon_t(r)$, $\Delta_{vr} = \epsilon_t(r)$, and $\Delta_{rr} = [\epsilon_r(r) - \epsilon_t(r)]/f(r)$, so that the mixed components are $\Delta^v{}_v = \epsilon_t(r)$, $\Delta^r{}_r = \epsilon_r(r)$, $\Delta^r{}_v = 0$, and
+\begin{equation}\label{eq:EF-Delta}
+\Delta^v{}_r = \frac{\epsilon_r(r) - \epsilon_t(r)}{f(r)}.
+\end{equation}
+Regularity on the future horizon $\mathcal{H}$ therefore requires
+\begin{equation}\label{eq:horizon-reg}
+\epsilon_t(r_H) = \epsilon_r(r_H) \equiv \epsilon_H,
+\end{equation}
+which implies $\epsilon_r(r)^2 - \epsilon_t(r)^2 = \mathcal{O}(f(r))$ as $r \to r_H$. Defining the positive functions
+\begin{equation}\label{eq:Za}
+Z_t(r) \equiv 1 + \lambda\epsilon_t(r)^2, \qquad Z_r(r) \equiv 1 + \lambda\epsilon_r(r)^2, \qquad Z_\Omega(r) \equiv 1 + \lambda\epsilon_\Omega(r)^2,
+\end{equation}
+the effective inverse metric $\tilde{g}^{\mu\nu} = g^{\mu\nu} + \lambda M^{\mu\nu}$ (Section~\ref{sec:concrete}) has components $\tilde{g}^{tt} = -Z_t/f$, $\tilde{g}^{rr} = f Z_r$, $\tilde{g}^{\theta\theta} = Z_\Omega/r^2$, and $\tilde{g}^{\varphi\varphi} = Z_\Omega/(r^2\sin^2\theta)$. Inverting the $(t, r)$ block yields
+\begin{equation}\label{eq:gtilde-tr}
+\tilde{g}_{tt} = -\frac{f(r)}{Z_t(r)}, \qquad \tilde{g}_{rr} = \frac{1}{Z_r(r)f(r)}.
+\end{equation}
+Because the null characteristics are determined by the principal symbol $\tilde{g}^{\mu\nu}$ (independent of the volume measure $\sqrt{-g}$), evaluating the effective surface gravity $\tilde{\kappa} = \lim_{r\to r_H}\frac{1}{2}\partial_r(-\tilde{g}_{tt})/\sqrt{-\tilde{g}_{tt}\tilde{g}_{rr}}$ with $Z_t(r_H) = Z_r(r_H) = 1 + \lambda\epsilon_H^2 \equiv Z_H$ gives an exact cancellation:
+\begin{equation}\label{eq:kappa-cancel}
+\tilde{\kappa} = \frac{1}{2}\frac{f'(r_H)/Z_H}{1/Z_H} = \frac{1}{2}f'(r_H) = \kappa_0.
+\end{equation}
+Equivalently, directly in ingoing Eddington--Finkelstein coordinates with arbitrary finite $b \equiv \Delta^v{}_r(r_H)$, one finds $\tilde{\kappa} = -\frac{1}{2}\tilde{g}^{vr}(r_H)\,\partial_r\tilde{g}_{vv}(r_H) = \kappa_0$ identically to all orders in $\lambda$, independent of $b$.
+
+Thus, for any \emph{static}, spherically symmetric Killing horizon with regular mismatch (where staticity enforces $\Delta_{tr} = 0$, equivalently $\Delta^r{}_v \equiv 0$), the Hawking temperature $T_H = \hbar\kappa_0/(2\pi c k_B)$ receives no correction at any order in $\lambda$. More generally, for a stationary ($v$-independent) spherically symmetric mismatch with $c(r) \equiv \Delta_{vv}(r)$ and $d(r) \equiv \Delta_{vr}(r)$ satisfying vanishing cross-horizon flux $c(r_H) = 0$ (so the Killing horizon remains unshifted at $\tilde{r}_H = r_H$), one has $\Delta^r{}_v(r) = c(r) + f(r)d(r)$ and the exact Killing surface gravity evaluates to
+\begin{equation}\label{eq:kappa-stat-nonstatic}
+\tilde{\kappa} = \kappa_0\left[1 + \frac{\lambda d_H\bigl(2 d_H + c'(r_H)/\kappa_0\bigr)}{1 + \lambda d_H^2}\right], \qquad d_H \equiv d(r_H).
+\end{equation}
+Protection of $\tilde{\kappa} = \kappa_0$ therefore holds precisely when both $c(r_H) = 0$ and $\left.\partial_r(\Delta^r{}_v)\right|_{r_H} = c'(r_H) + 2\kappa_0 d_H = 0$, i.e., ${\Delta^r{}_v = \mathcal{O}(f^2)}$ at $r_H$. By contrast, stationary non-static mismatches with ${\Delta^r{}_v = \mathcal{O}(f)}$ (e.g., the causal, asymptotically decaying, zero-flux profile ${\Delta_{vv}(r) = -2f(r)d(r)}$, $\Delta_{vr}(r) = d(r)$, $\Delta_{rr}(r) = 0$) leave $\tilde{r}_H = r_H$ unshifted yet modify ${\tilde{\kappa} = \kappa_0(1 - \lambda d_H^2)/(1 + \lambda d_H^2)}$ at $\mathcal{O}(\lambda)$. Rotating (Kerr) horizons are left for future work.
+
+\newpage
+\subsection{Regge--Wheeler Potential and \texorpdfstring{$\mathcal{O}(\lambda)$}{O(lambda)} Greybody Shift}\label{sec:rw}
+
+Even when the static Hawking temperature is unchanged, radial gradients and anisotropy of $\Delta^\mu{}_\nu$ outside $r_H$ modify the scattering barrier~\cite{ReggeWheeler,Page1976}. Consider a real scalar field $\phi$ of bare mass $m_0$ obeying $\frac{1}{\sqrt{-g}}\partial_\mu(\sqrt{-g}\,\tilde{g}^{\mu\nu}\partial_\nu\phi) - m_0^2\phi = 0$ on the background~\eqref{eq:static-metric}. Separating variables as $\phi(t,r,\theta,\varphi) = e^{-i\omega t} R_\ell(r) Y_{\ell m}(\theta,\varphi)$ gives the radial equation
+\begin{equation}\label{eq:radial}
+\frac{1}{r^2}\frac{d}{dr}\!\left(r^2 f(r) Z_r(r)\frac{dR_\ell}{dr}\right) + \left[\frac{\omega^2 Z_t(r)}{f(r)} - \frac{\ell(\ell+1)Z_\Omega(r)}{r^2} - m_0^2\right]R_\ell(r) = 0.
+\end{equation}
+Introducing the effective tortoise coordinate $\tilde{r}_*$ and rescaled amplitude $\psi_\ell$,
+\begin{equation}\label{eq:liouville}
+\frac{d\tilde{r}_*}{dr} = \frac{1}{f(r)}\sqrt{\frac{Z_t(r)}{Z_r(r)}}, \qquad A(r) = r\,(Z_t(r)Z_r(r))^{1/4}, \qquad R_\ell(r) = \frac{\psi_\ell(\tilde{r}_*)}{A(r)},
+\end{equation}
+puts Eq.~\eqref{eq:radial} into exact Regge--Wheeler form:
+\begin{equation}\label{eq:RW}
+\frac{d^2\psi_\ell}{d\tilde{r}_*^2} + \left[\omega^2 - \tilde{V}_\ell(r)\right]\psi_\ell = 0, \qquad
+\tilde{V}_\ell(r) = f(r)\left[\frac{\ell(\ell+1)}{r^2}\frac{Z_\Omega(r)}{Z_t(r)} + \frac{m_0^2}{Z_t(r)}\right] + \frac{1}{A(r)}\frac{d^2 A(r)}{d\tilde{r}_*^2}.
+\end{equation}
+Since $Z_t(r_H) = Z_r(r_H)$, $d\tilde{r}_*/dr \sim [2\kappa_0(r - r_H)]^{-1}$ as $r \to r_H$, confirming Eq.~\eqref{eq:kappa-cancel}. Expanding $\tilde{V}_\ell(r) = V_0(r) + \lambda\,\delta V_\ell(r) + \mathcal{O}(\lambda^2)$ about $V_0(r) = f(r)[\ell(\ell+1)/r^2 + f'(r)/r + m_0^2]$, with $d/dr_* \equiv f(r)\,d/dr$, yields
+\begin{equation}\label{eq:deltaV}
+\begin{split}
+\delta V_\ell(r) &= f(r)\left[\frac{\ell(\ell+1)}{r^2}\left(\epsilon_\Omega^2 - \epsilon_t^2\right) - m_0^2\epsilon_t^2 + \frac{f'(r)}{r}\left(\epsilon_r^2 - \epsilon_t^2\right) + \frac{f(r)}{r}\frac{d(\epsilon_r^2)}{dr}\right] \\
+&\quad + \frac{1}{4}\frac{d^2}{dr_*^2}\left(\epsilon_r^2 + \epsilon_t^2\right).
+\end{split}
+\end{equation}
+Provided $\epsilon_r^2, \epsilon_t^2 \in C^2$ in a neighborhood of $r_H$, every term vanishes at least as $\mathcal{O}(f(r))$ at $r = r_H$, ensuring free plane-wave horizon modes $e^{\pm i\omega\tilde{r}_*}$.
+
+To extract the greybody transmission probability $\mathcal{T}_\ell(\omega)$ directly in the unperturbed tortoise coordinate $r_*$, set $m_0 = 0$ and write $R_\ell(r) = \chi_\ell(r_*)/[r\sqrt{Z_r(r)}]$ in Eq.~\eqref{eq:radial}. This gives the exact ODE
+\begin{equation}\label{eq:chi-ode}
+\frac{d^2\chi_\ell}{dr_*^2} + \left[\omega^2\frac{Z_t}{Z_r} - f\frac{\ell(\ell+1)Z_\Omega}{r^2 Z_r} - \frac{1}{r\sqrt{Z_r}}\frac{d^2(r\sqrt{Z_r})}{dr_*^2}\right]\chi_\ell = 0,
+\end{equation}
+whose conserved Wronskian guarantees $|\tilde{T}_\ell|^2 + |\tilde{R}_\ell|^2 = 1$ with $\mathcal{T}_\ell(\omega) = |\tilde{T}_\ell|^2$. Expanding Eq.~\eqref{eq:chi-ode} to first order in $\lambda$ yields $\chi_\ell'' + [\omega^2 - V_0(r) - \lambda\,\mathcal{U}_\ell(r;\omega)]\chi_\ell = \mathcal{O}(\lambda^2)$, with scattering kernel
+\begin{equation}\label{eq:U-kernel}
+\mathcal{U}_\ell(r;\omega) = \omega^2\left(\epsilon_r^2 - \epsilon_t^2\right) + f(r)\left[\frac{\ell(\ell+1)}{r^2}\left(\epsilon_\Omega^2 - \epsilon_r^2\right) + \frac{1}{2}\square_g(\epsilon_r^2)\right],
+\end{equation}
+where $\square_g(\epsilon_r^2) \equiv r^{-2}\frac{d}{dr}\!\left[r^2 f(r)\frac{d(\epsilon_r^2)}{dr}\right]$.
+
+Let $u_{\mathrm{in}}(r_*)$ and $u_{\mathrm{up}}(r_*)$ be the unperturbed ($\lambda = 0$) scattering modes normalized to unit incident flux ($u_{\mathrm{in}} \sim T_\ell^{(0)} e^{-i\omega r_*}$ as $r_* \to -\infty$, $u_{\mathrm{up}} \sim T_\ell^{(0)} e^{+i\omega r_*}$ as $r_* \to +\infty$, and Wronskian $W[u_{\mathrm{in}}, u_{\mathrm{up}}] = 2i\omega T_\ell^{(0)}$). Perturbing $\chi_\ell = u_{\mathrm{in}} + \lambda\,\delta u + \mathcal{O}(\lambda^2)$ with purely ingoing horizon and purely outgoing asymptotic boundary conditions gives $\delta T_\ell = -\frac{i}{2\omega}\int_{-\infty}^{+\infty}\mathcal{U}_\ell\,u_{\mathrm{up}}\,u_{\mathrm{in}}\,dr_*$. Using $\delta\mathcal{T}_\ell = 2\operatorname{Re}[(T_\ell^{(0)})^*\delta T_\ell]$, we obtain $\mathcal{T}_\ell(\omega) = \mathcal{T}_\ell^{(0)}(\omega)[1 + \lambda f_\ell(\omega, \kappa_0)] + \mathcal{O}(\lambda^2)$, where
+\begin{equation}\label{eq:f-ell}
+f_\ell(\omega, \kappa_0) = \frac{1}{\omega\,\mathcal{T}_\ell^{(0)}(\omega)}\operatorname{Im}\!\left[T_\ell^{(0)}(\omega)^* \int_{-\infty}^{+\infty} \mathcal{U}_\ell(r;\omega)\,u_{\mathrm{up}}(r_*)\,u_{\mathrm{in}}(r_*)\,dr_*\right].
+\end{equation}
+
+Two limiting cases check Eq.~\eqref{eq:f-ell} directly. First, for constant conformal mismatch $\epsilon_t = \epsilon_r = \epsilon_\Omega = \epsilon_H$ with $m_0 = 0$, both $\delta V_\ell$ and $\mathcal{U}_\ell$ vanish identically, giving $f_\ell = 0$ as expected from the conformal invariance of the massless wave equation under $\tilde{g}^{\mu\nu} = Z_H g^{\mu\nu}$. Second, in the low-frequency $s$-wave limit ($\ell = 0$, $\omega \to 0$), the unperturbed modes satisfy ${T_0^{(0)} \simeq -2i\omega r_H}$, ${u_{\mathrm{in}}(r) \simeq -2i\omega r}$, and $u_{\mathrm{up}}(r) \simeq -2i\omega r_H r \int_r^\infty [\bar{r}^2 f(\bar{r})]^{-1}\,d\bar{r}$ for $r \ll \omega^{-1}$. Substituting these expressions together with $\mathcal{U}_0 \simeq \frac{1}{2}f\square_g(\epsilon_r^2)$ into Eq.~\eqref{eq:f-ell} and integrating by parts---using $\epsilon_r(r) = o(r^{-1/2})$ and $r\,d(\epsilon_r^2)/dr \to 0$ as $r \to \infty$ so that the asymptotic boundary term vanishes---gives
+\begin{equation}\label{eq:f0-limit}
+\lim_{\omega\to 0} f_0(\omega, \kappa_0) = +\epsilon_H^2,
+\end{equation}
+independent of the radial profile $\epsilon_r(r)$ outside $r_H$. This agrees with the exact non-perturbative matched-asymptotic result $\mathcal{T}_0(\omega) = 4\omega^2 r_H^2(1 + \lambda\epsilon_H^2) + \mathcal{O}(\omega^4)$ and shifts the universal low-frequency scalar absorption cross-section~\cite{DasGibbonsMathur} from the horizon area $A_H = 4\pi r_H^2$ to
+\begin{equation}\label{eq:sigma-abs}
+\sigma_{\mathrm{abs}}(\omega \to 0) = \frac{\pi}{\omega^2}\mathcal{T}_0(\omega) = A_H\left(1 + \lambda\epsilon_H^2\right).
+\end{equation}
+Notice that Eq.~\eqref{eq:sigma-abs} differs from the raw effective-metric horizon area $\tilde{A}_H = 4\pi r_H^2/Z_\Omega(r_H)$ because Eq.~\eqref{eq:radial} retains the emergent volume measure $\sqrt{-g}$ rather than $\sqrt{-\tilde{g}}$. Rewriting the kinetic operator in minimally coupled form via $\sqrt{-\hat{g}}\,\hat{g}^{\mu\nu} = \sqrt{-g}\,\tilde{g}^{\mu\nu}$ in four dimensions yields the conformally related metric $\hat{g}_{\mu\nu}$ with $\hat{g}_{\theta\theta} = r^2\sqrt{Z_t Z_r}$, whose Das--Gibbons--Mathur horizon area is $\hat{A}_H = 4\pi r_H^2\sqrt{Z_t(r_H)Z_r(r_H)} = A_H(1 + \lambda\epsilon_H^2)$, independent of $Z_\Omega$.
+
+\subsection{Kernel Entanglement and Dynamical Horizon Shift}\label{sec:dyn-horizon}
+
+In a schematic factorized-Hilbert-space representation, tracing over both the causally inaccessible interior Hilbert space $\mathcal{H}_{\mathrm{int}}$ and the coarse-graining kernel $\mathcal{H}_{\ker(\Pi_{\mathrm{IR}})}$ yields the exterior reduced state
+\begin{equation}\label{eq:rho-ext}
+\rho_{\mathrm{ext}} = \operatorname{Tr}_{\mathcal{H}_{\mathrm{int}}\otimes\mathcal{H}_{\ker(\Pi_{\mathrm{IR}})}} |\Psi\rangle\langle\Psi| = \rho_{\mathrm{KMS}}(T_H) + \lambda\,\delta\rho_{\mathrm{ker}} + \mathcal{O}(\lambda^2), \qquad T_H = \frac{\hbar\kappa_0}{2\pi c k_B},
+\end{equation}
+for static horizon backgrounds. At $\lambda = 0$, matter decouples from $\ker(\Pi_{\mathrm{IR}})$ and the exact KMS thermal state is recovered from $\operatorname{Tr}_{\mathcal{H}_{\mathrm{int}}}$ alone. For $\lambda > 0$, near-horizon outgoing modes undergoing exponential blueshift couple to UV kernel modes, producing the $\mathcal{O}(\lambda)$ non-thermal correction $\lambda\,\delta\rho_{\mathrm{ker}}$.
+
+In non-stationary geometries (such as evaporating black holes or dynamical analogue horizons)---or in stationary non-static flows with cross-horizon flux---written in ingoing Eddington--Finkelstein coordinates $ds_g^2 = -f(v,r)\,dv^2 + 2\,dv\,dr + r^2 d\Omega^2$, a nonzero cross-horizon mismatch flux $c_H \equiv \Delta^r{}_v(r_H) = \Delta_{vv}(r_H) \neq 0$ paired with $d_H \equiv \Delta^r{}_r(r_H) = \Delta_{vr}(r_H)$ yields $\tilde{g}^{rr}(r_H) = 2\lambda c_H d_H$ on the background horizon $f(v, r_H) = 0$. The effective trapping surface $\tilde{g}^{rr}(v, \tilde{r}_H) = 0$ is displaced to
+\begin{equation}\label{eq:rH-shift}
+\tilde{r}_H = r_H - \frac{\lambda c_H d_H}{\kappa_0} + \mathcal{O}(\lambda^2),
+\end{equation}
+where $c_H d_H \le 0$ ensures subluminal outgoing trapping ($\tilde{r}_H \ge r_H$). Simultaneously, the ingoing null ray shifts by $\left.dv/dr\right|_{r_H} = +\lambda b_H d_H + \mathcal{O}(\lambda^2)$, where $b_H \equiv \Delta^v{}_r(r_H) = \Delta_{rr}(r_H)$, so keeping both sides of the effective light cone inside the $g_{\mu\nu}$ light cone at the horizon requires $c_H d_H \le 0$ and $b_H d_H \le 0$. Unlike the static case ($\Delta^r{}_v \equiv 0$, or more generally $\Delta^r{}_v = \mathcal{O}(f^2)$), either a cross-horizon flux $c_H \neq 0$ or a non-static radial slope $c'(r_H) + 2\kappa_0 d_H \neq 0$ in Eq.~\eqref{eq:kappa-stat-nonstatic} modifies the effective surface gravity $\tilde{\kappa}$ and the Bogoliubov spectrum~\eqref{eq:analogue} at $\mathcal{O}(\lambda)$.
+
+\newpage
+\section{Model Assumptions}
+
+The toy model rests on five explicit assumptions:
+\begin{enumerate}
+\item There exists a covariant symmetric deep tensor structure $G_{\mu\nu}$ with intrinsic dynamics governed by $S_{\mathrm{deep}}[G]$.
+\item Classical spacetime $g_{\mu\nu}$ emerges through a linear, idempotent coarse-graining projection $g_{\mu\nu} = \Pi_{\mathrm{IR}}(G)_{\mu\nu}$ (covariant on an extended bundle $S^2 T^*M \oplus E_{\mathrm{ker}}$, or approximately linear around a background), leaving a residual kernel mismatch $\Delta_{\mu\nu} = (1 - \Pi_{\mathrm{IR}})(G)_{\mu\nu} \in \ker(\Pi_{\mathrm{IR}})$.
+\item The macroscopic metric $g_{\mu\nu}$ remains non-degenerate across horizons; Hawking radiation arises from causal tracing over $\mathcal{H}_{\mathrm{int}}$, perturbed at $\mathcal{O}(\lambda)$ by coupling to $\ker(\Pi_{\mathrm{IR}})$.
+\item Scalar matter couples universally to the quadratic mismatch tensor $M^{\mu\nu}(\Delta)$ with a single parameter $\lambda \ge 0$, maintaining a shared causal cone across scalar species and a bounded-below Euclidean fit functional $\mathcal{F}_{\mathrm{tot}}$.
+\item Standard QFT in curved spacetime and classical general relativity are recovered identically in the decoupled limit $\lambda \to 0$ (with $\Delta_{\mu\nu} \to 0$).
+\end{enumerate}
+
+\section{Concrete Example: Quadratic Tensor Kinematic Mismatch and Particle Decay}\label{sec:concrete}
+
+\subsection{Action, Field Equations, and Back-Reaction}
+
+To build a covariant, second-order, ghost-free mismatch functional that is strictly nonnegative after Wick rotation ($\mathcal{D}_E \ge 0$) without requiring $G_{\mu\nu}$ to be invertible, define the symmetric quadratic mismatch tensor
+\begin{equation}\label{eq:M-def}
+M^{\mu\nu} \equiv \Delta^\mu{}_\rho g^{\rho\sigma} \Delta^\nu{}_\sigma = g^{\mu\alpha}\Delta_{\alpha\rho} g^{\rho\sigma}\Delta_{\sigma\beta} g^{\beta\nu}, \qquad \Delta^\mu{}_\nu \equiv g^{\mu\alpha}\Delta_{\alpha\nu}.
+\end{equation}
+Because $\Delta_{\alpha\beta}$ is symmetric, the raised-index orderings coincide: $\Delta^\mu{}_\nu = g^{\mu\alpha}\Delta_{\alpha\nu} = \Delta_{\nu\alpha}g^{\alpha\mu} = \Delta_\nu{}^\mu$.
+
+To examine inertia and particle decay together while preserving scalar Weak Equivalence Principle universality, consider a heavy unstable real scalar $\Phi$ (bare mass $M_0$) decaying into two identical lighter real scalars $\chi$ (bare mass $m_0$, with $M_0 > 2m_0$) through a universal coupling $\lambda \ge 0$:
+\begin{equation}\label{eq:Stot-twofield}
+S_{\mathrm{tot}}[\Phi, \chi, G] = S_{\mathrm{eff}}[\Phi, \chi, g] - \lambda\,\mathcal{D}_L[\Phi, \chi; G, g] + S_{\mathrm{deep}}[G],
+\end{equation}
+where
+\begin{equation}\label{eq:Seff-twofield}
+\begin{aligned}
+S_{\mathrm{eff}} = \int d^4x\,\sqrt{-g}\,\biggl[
+  &-\frac{1}{2}g^{\mu\nu}\partial_\mu\Phi\partial_\nu\Phi - \frac{1}{2}M_0^2\Phi^2
+   -\frac{1}{2}g^{\mu\nu}\partial_\mu\chi\partial_\nu\chi - \frac{1}{2}m_0^2\chi^2 \\
+  &-\frac{\mu}{2}\Phi\chi^2 - \frac{\lambda_\Phi}{4!}\Phi^4 - \frac{\lambda_\chi}{4!}\chi^4
+\biggr],
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:DL-twofield}
+\mathcal{D}_L = \frac{1}{2}\int d^4x\,\sqrt{-g}\,M^{\mu\nu}\left(\partial_\mu\Phi\partial_\nu\Phi + \partial_\mu\chi\partial_\nu\chi\right),
+\end{equation}
+where $\lambda_\Phi, \lambda_\chi > 0$ are stabilizing quartic couplings that do not alter the tree-level $\Phi \to \chi\chi$ decay width. Positivity $\lambda_\Phi, \lambda_\chi > 0$ guarantees that the scalar potential $V(\Phi,\chi) = \frac{1}{2}M_0^2\Phi^2 + \frac{1}{2}m_0^2\chi^2 + \frac{\mu}{2}\Phi\chi^2 + \frac{\lambda_\Phi}{24}\Phi^4 + \frac{\lambda_\chi}{24}\chi^4$ is strictly bounded from below on $\mathbb{R}^2$. Completing the square in $\chi^2$ shows further that the trivial vacuum $(\Phi, \chi) = (0, 0)$ is the unique global minimum whenever $3\mu^2 \le \lambda_\chi M_0^2$, or more sharply whenever $(3\mu^2 - \lambda_\chi M_0^2)^2 \le \lambda_\Phi \lambda_\chi m_0^4$; outside this parameter region, $(0, 0)$ is a metastable local minimum.
+
+With the effective inverse metric $\tilde{g}^{\mu\nu} \equiv g^{\mu\nu} + \lambda M^{\mu\nu}$, the Euler--Lagrange equations are
+\begin{align}
+\square_g\Phi - M_0^2\Phi - \frac{\mu}{2}\chi^2 - \frac{\lambda_\Phi}{6}\Phi^3 + \lambda\nabla_\mu(M^{\mu\nu}\partial_\nu\Phi) &= 0, \label{eq:el-phi}\\
+\square_g\chi - m_0^2\chi - \mu\Phi\chi - \frac{\lambda_\chi}{6}\chi^3 + \lambda\nabla_\mu(M^{\mu\nu}\partial_\nu\chi) &= 0. \label{eq:el-chi}
+\end{align}
+Varying Eq.~\eqref{eq:DL-twofield} with respect to $G_{\rho\sigma}$ at fixed $g_{\mu\nu}$ gives $\left.\delta\mathcal{D}_L/\delta G_{\rho\sigma}\right|_g = \sqrt{-g}\,K^{\alpha(\rho}\Delta_\alpha{}^{\sigma)}$, where $K_{\mu\nu} \equiv \partial_\mu\Phi\partial_\nu\Phi + \partial_\mu\chi\partial_\nu\chi$ and $\Delta_\alpha{}^\sigma = \Delta^\sigma{}_\alpha$. Inserting this into Eq.~\eqref{eq:backreaction} gives
+\begin{equation}\label{eq:backreaction-twofield}
+\begin{split}
+\frac{\delta S_{\mathrm{deep}}[G]}{\delta G_{\rho\sigma}(x)}
+&+ \int d^4y\,\biggl(\frac{1}{2}\sqrt{-g}\,T^{\mu\nu}(y) - \lambda\,\frac{\delta \mathcal{D}_L}{\delta g_{\mu\nu}(y)}\biggr|_{G}\biggr)\frac{\delta \Pi_{\mathrm{IR}}(G)_{\mu\nu}(y)}{\delta G_{\rho\sigma}(x)} \\
+&- \lambda\sqrt{-g}\,K^{\alpha(\rho}\Delta_\alpha{}^{\sigma)}(x) = 0,
+\end{split}
+\end{equation}
+so the direct mismatch force vanishes when $\Delta_{\mu\nu} = 0$.
+
+\subsection{Stability, Causality, and Curvature-Dependent Decay Width}
+
+Consider a locally inertial frame of $g_{\mu\nu}$ ($g_{\mu\nu} = \eta_{\mu\nu}$) in which $\Delta^\mu{}_\nu$ varies slowly relative to $M_0^{-1}$ and takes the static, spatially isotropic diagonal form $\Delta^0{}_0 = \epsilon_0$, $\Delta^i{}_j = \epsilon_s\delta^i{}_j$ ($\Delta_{0i} = 0$). Setting $Z \equiv 1 + \lambda\epsilon_0^2$ and $Z_s \equiv 1 + \lambda\epsilon_s^2$, the effective metric components satisfy $\tilde{g}^{00} = -Z < 0$ and $\tilde{g}^{ii} = Z_s > 0$ for all $\lambda \ge 0$. In this static diagonal frame, the system has positive kinetic energy and second-order hyperbolic evolution without Ostrogradsky ghosts for any $\lambda \ge 0$.
+
+For a general symmetric mismatch $\Delta_{\mu\nu}$ with off-diagonal components $\Delta_{0i} \neq 0$, let $\|\Delta\|_{\mathrm{op}}$ denote the Euclidean operator norm of $\Delta_{\mu\nu}$ in the locally inertial frame. The perturbative bound $\lambda\|\Delta\|_{\mathrm{op}}^2 < 1$ guarantees Lorentzian signature $(-,+,+,+)$, ghost-freedom ($\tilde{g}^{00} < 0$), positive-definite spatial slices, and second-order hyperbolicity, whereas it does not ensure subluminal causality on its own. Requiring the effective light cone to lie inside the $g_{\mu\nu}$ light cone imposes the additional condition $M^{\mu\nu} k_\mu k_\nu \le 0$ for all $g$-null covectors $k_\mu$; in particular, nonzero off-diagonal components $\Delta_{0i}$ generically require a sufficient diagonal gap $\epsilon_0^2 - \epsilon_s^2$ to avoid transverse superluminality.
+
+In the static isotropic diagonal frame, both $\Phi$ and $\chi$ share the limiting speed
+\begin{equation}\label{eq:ceff}
+c_{\mathrm{eff}}^2 = \frac{Z_s}{Z} = \frac{1 + \lambda\epsilon_s^2}{1 + \lambda\epsilon_0^2},
+\end{equation}
+which is causal ($c_{\mathrm{eff}} \le 1$) whenever $\epsilon_s^2 \le \epsilon_0^2$ and unity for conformal mismatch ($\epsilon_s^2 = \epsilon_0^2$).
+
+Rescaling spatial coordinates as $\tilde{\mathbf{x}} = \mathbf{x}/c_{\mathrm{eff}}$ and defining canonical fields $\bar{\Phi} = (Z c_{\mathrm{eff}}^3)^{1/2}\Phi$ and $\bar{\chi} = (Z c_{\mathrm{eff}}^3)^{1/2}\chi$ brings the action to standard Lorentz-invariant form with effective parameters
+\begin{equation}\label{eq:eff-params}
+M_{\mathrm{eff}} = \frac{M_0}{\sqrt{Z}}, \qquad m_{\mathrm{eff}} = \frac{m_0}{\sqrt{Z}}, \qquad \mu_{\mathrm{eff}} = \frac{\mu}{Z^{3/2}}, \qquad \bar{\mu} = \frac{\mu_{\mathrm{eff}}}{c_{\mathrm{eff}}^{3/2}}.
+\end{equation}
+The mass ratio $m_{\mathrm{eff}}/M_{\mathrm{eff}} = m_0/M_0$ is unchanged, leaving the kinematic factor $\beta_0 = \sqrt{1 - 4m_0^2/M_0^2}$ invariant. The tree-level decay width $\Gamma(\Phi \to \chi\chi) = \bar{\mu}^2\beta_0/(32\pi M_{\mathrm{eff}})$ shifts relative to its flat-space value $\Gamma_0 = \mu^2\beta_0/(32\pi M_0)$ according to
+\begin{equation}\label{eq:Gamma-ratio}
+\frac{\Gamma}{\Gamma_0} = \frac{1}{Z^{5/2} c_{\mathrm{eff}}^3} = \frac{1}{Z Z_s^{3/2}} = 1 - \frac{\lambda}{2}\left(2\epsilon_0^2 + 3\epsilon_s^2\right) + \mathcal{O}(\lambda^2).
+\end{equation}
+Because the dimensionful coupling $\mu$ rescales differently from the kinetic stiffness, the dimensionless, clock-independent ratio $\Gamma/M_{\mathrm{eff}}$ also shifts:
+\begin{equation}\label{eq:Gamma-dimless}
+\frac{\Gamma/M_{\mathrm{eff}}}{\Gamma_0/M_0} = \frac{1}{Z^{1/2} Z_s^{3/2}} = 1 - \frac{\lambda}{2}\left(\epsilon_0^2 + 3\epsilon_s^2\right) + \mathcal{O}(\lambda^2).
+\end{equation}
+In flat vacuum ($\Delta_{\mu\nu} = 0$), Lorentz invariance and $\Gamma = \Gamma_0$ hold exactly; in curved regions with $\Delta_{\mu\nu} \neq 0$, mismatch produces a negative $\mathcal{O}(\lambda)$ fractional shift in scalar decay widths.
+
+\section{Correction Strategy}\label{sec:pert}
+
+When $\Delta^\mu{}_\nu(x)$ varies rapidly in curved spacetime, Eqs.~\eqref{eq:el-phi}--\eqref{eq:el-chi} can be expanded perturbatively as $\Phi = \Phi^{(0)} + \lambda\Phi^{(1)} + \mathcal{O}(\lambda^2)$ and $\chi = \chi^{(0)} + \lambda\chi^{(1)} + \mathcal{O}(\lambda^2)$. The leading solutions obey the standard curved-spacetime equations, while the first-order terms satisfy a linear inhomogeneous system sourced by the leading fields:
+\begin{align}
+\left(\square_g - M_0^2 - \frac{\lambda_\Phi}{2}\bigl(\Phi^{(0)}\bigr)^2\right)\Phi^{(1)} - \mu\chi^{(0)}\chi^{(1)} &= -\nabla_\mu\!\left(M^{\mu\nu}\partial_\nu\Phi^{(0)}\right), \label{eq:pert-phi}\\
+\left(\square_g - m_0^2 - \mu\Phi^{(0)} - \frac{\lambda_\chi}{2}\bigl(\chi^{(0)}\bigr)^2\right)\chi^{(1)} - \mu\chi^{(0)}\Phi^{(1)} &= -\nabla_\mu\!\left(M^{\mu\nu}\partial_\nu\chi^{(0)}\right). \label{eq:pert-chi}
+\end{align}
+For free mode functions---setting $\mu = \lambda_\Phi = \lambda_\chi = 0$, or equivalently linearizing small excitations around the trivial vacuum background $\Phi_{\mathrm{bg}}^{(0)} = \chi_{\mathrm{bg}}^{(0)} = 0$---introducing the retarded Green's function normalized by $(\square_g - m_0^2)G_{\mathrm{ret}}(x, x') = \delta^{(4)}(x - x')/\sqrt{-g(x')}$ yields
+\begin{equation}\label{eq:green}
+\phi^{(1)}(x) = -\int d^4x'\,\sqrt{-g(x')}\,G_{\mathrm{ret}}(x, x')\,\nabla'_\mu\!\left[M^{\mu\nu}(x')\partial'_\nu\phi^{(0)}(x')\right].
+\end{equation}
+This gives a direct route to calculating $\mathcal{O}(\lambda)$ shifts in Wightman functions, Bogoliubov coefficients, and transition rates without altering the leading-order causal structure. Because a persistent background mismatch shifts the pole mass at $\mathcal{O}(\lambda)$, the first-order retarded Born expansion~\eqref{eq:green} is valid for compactly supported or asymptotically decaying $\Delta^\mu{}_\nu(x)$, or over timescales $t \ll (\lambda m_0 \epsilon^2)^{-1}$ prior to secular mass-shift growth.
+
+\section{Potential Signatures and Observational Constraints}\label{sec:obs}
+
+The model yields four leading $\mathcal{O}(\lambda)$ effects, summarized in Table~\ref{tab:summary}.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of leading $\mathcal{O}(\lambda)$ corrections and decoupling limits.}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.38\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\toprule
+\textbf{Channel} & \textbf{Leading Expression} & \textbf{Origin} \\
+\midrule
+Low-frequency greybody factor &
+$\delta\mathcal{T}_0/\mathcal{T}_0^{(0)} = +\lambda\epsilon_H^2$; $\sigma_{\mathrm{abs}} = A_H(1 + \lambda\epsilon_H^2)$ &
+Horizon mismatch with static $T_H$ unchanged (Sections~\ref{sec:hawking} and~\ref{sec:rw}). \\[0.4em]
+Curvature-dependent decay width &
+$\delta(\Gamma/M_{\mathrm{eff}})/(\Gamma_0/M_0) = -\frac{\lambda}{2}(\epsilon_0^2 + 3\epsilon_s^2)$ &
+Kinetic stiffness rescaling of dimensionful scalar vertices (Section~\ref{sec:concrete}). \\[0.4em]
+Dynamical or non-static horizons &
+$\tilde{r}_H = r_H - \lambda c_H d_H/\kappa_0$; $\delta|\beta_k|^2/|\beta_k^{(0)}|^2 = \mathcal{O}(\lambda)$ &
+Cross-horizon flux $c_H = \Delta_{vv}(r_H) \neq 0$ or non-static slope (Sections~\ref{sec:analogue} and~\ref{sec:bh}). \\[0.4em]
+Kernel gravitational sourcing &
+$G^{\mu\nu} + \Lambda g^{\mu\nu} = 8\pi G_N(T^{\mu\nu} + T_{\mathrm{ker}}^{\mu\nu}) + \mathcal{O}(\lambda)$ &
+Residual modes $\Delta_{\mu\nu} \in \ker(\Pi_{\mathrm{IR}})$ without electromagnetic coupling (Section~\ref{sec:toy}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Precision tests of general relativity, local Lorentz invariance, and the Weak Equivalence Principle place tight bounds on metric-mismatch couplings~\cite{Will2014}. Within the scalar sector, universal coupling $\lambda$ across species avoids species-dependent limiting speeds and first-order equivalence-principle violations, while vacuum alignment ($\Delta_{\mu\nu} = 0$ in flat spacetime) preserves laboratory Lorentz symmetry. In the static isotropic diagonal frame, $\Delta_{\mu\nu}\Delta^{\mu\nu} = \epsilon_0^2 + 3\epsilon_s^2$ directly matches the combination entering Eq.~\eqref{eq:Gamma-dimless}; for a general Lorentzian tensor $\Delta_{\mu\nu}$, however, the contraction $\Delta_{\mu\nu}\Delta^{\mu\nu}$ is sign-indefinite (and can vanish while $M^{\mu\nu} \neq 0$), so observational bounds in weak gravitational fields must be phrased in terms of positive-definite local-frame quantities such as $\lambda\epsilon_0^2$, $\lambda\epsilon_s^2$, or $\lambda\|M\|_{\mathrm{op}}$. Furthermore, because the concrete action in Section~\ref{sec:concrete} treats real scalar fields only, translating solar-system, atomic-clock, and nuclear beta-decay precision constraints rigorously onto $\lambda$ and $\Delta_{\mu\nu}$ requires extending the mismatch coupling to Dirac fermions and gauge fields, which is left for future work.
+
+\section{Limits and Caution}
+
+The model should not be presented as a final proof of emergent spacetime. Rather, it provides a controlled top-down effective language for examining whether kinetic inertia, stability, and horizon thermodynamics can be tied to an underlying coarse-grained tensor geometry without breaking semiclassical bounds.
+
+Three main elements remain open for future work: specifying a ghost-free microscopic action $S_{\mathrm{ker}}[\Delta, g]$ that determines the profile of $\Delta_{\mu\nu}$ around compact objects (including rotating Kerr horizons) and on cosmological scales; deriving the projection $\Pi_{\mathrm{IR}}$ from a concrete UV completion or condensed-matter analogue; and extending the scalar mismatch coupling to Dirac fermions and gauge fields so that Standard Model precision bounds can be evaluated directly.
+
+\section{Discussion and Conclusion}
+
+This paper has developed a toy effective framework in which a deeper symmetric tensor structure $G_{\mu\nu}$ projects to classical spacetime via $g_{\mu\nu} = \Pi_{\mathrm{IR}}(G)_{\mu\nu}$, while its kernel component $\Delta_{\mu\nu} = G_{\mu\nu} - g_{\mu\nu}$ governs geometric mismatch with matter fields. Relating the Lorentzian action and Euclidean fit functional by Wick rotation fixes the stability and kinetic signs, chain-rule back-reaction recovers Einstein's equations as $\lambda \to 0$, and the quadratic mismatch tensor $M^{\mu\nu}$ avoids ghost instabilities throughout $\lambda\|\Delta\|_{\mathrm{op}}^2 < 1$.
+
+Two main quantitative conclusions follow. First, separating macroscopic coarse-graining from causal horizons leaves the Hawking temperature $T_H = \hbar\kappa_0/(2\pi c k_B)$ unchanged for static, spherically symmetric Killing horizons (and stationary spherically symmetric horizons with $\Delta^r{}_v = \mathcal{O}(f^2)$), while shifting the low-frequency $s$-wave absorption cross-section to $\sigma_{\mathrm{abs}} = A_H(1 + \lambda\epsilon_H^2)$ and displacing trapping surfaces (and shifting $\tilde{\kappa}$) when cross-horizon mismatch flux or non-static horizon gradients are present. Second, in a minimal two-field scalar decay sector, curvature-sourced mismatch modifies both kinetic inertia and clock-independent decay widths. If developed further---in particular by fixing $S_{\mathrm{ker}}[\Delta, g]$, $\Pi_{\mathrm{IR}}$, and the fermion/gauge couplings---the framework could serve as a useful bridge between emergent geometric ideas and ordinary effective field theory.
+
+\begin{thebibliography}{99}
+
+\bibitem{BirrellDavies}
+N.~D. Birrell and P.~C.~W. Davies, \emph{Quantum Fields in Curved Space}, Cambridge University Press, Cambridge (1982).
+
+\bibitem{Wald}
+R.~M. Wald, \emph{Quantum Field Theory in Curved Spacetime and Black Hole Thermodynamics}, University of Chicago Press, Chicago (1994).
+
+\bibitem{Verlinde}
+E.~P. Verlinde, Emergent gravity and the dark universe, \emph{SciPost Phys.} \textbf{2}, 016 (2017).
+
+\bibitem{Jacobson}
+T.~Jacobson, Entanglement equilibrium and the Einstein equation, \emph{Phys. Rev. Lett.} \textbf{116}, 201101 (2016).
+
+\bibitem{Unruh1976}
+W.~G. Unruh, Notes on black-hole evaporation, \emph{Phys. Rev. D} \textbf{14}, 870--892 (1976).
+
+\bibitem{Hawking1975}
+S.~W. Hawking, Particle creation by black holes, \emph{Commun. Math. Phys.} \textbf{43}, 199--220 (1975).
+
+\bibitem{Unruh1981}
+W.~G. Unruh, Experimental black-hole evaporation?, \emph{Phys. Rev. Lett.} \textbf{46}, 1351--1353 (1981).
+
+\bibitem{Barcelo}
+C.~Barcel\'o, S.~Liberati, and M.~Visser, Analogue gravity, \emph{Living Rev. Relativ.} \textbf{14}, 3 (2011).
+
+\bibitem{ReggeWheeler}
+T.~Regge and J.~A. Wheeler, Stability of a Schwarzschild singularity, \emph{Phys. Rev.} \textbf{108}, 1063--1069 (1957).
+
+\bibitem{Page1976}
+D.~N. Page, Particle emission rates from a black hole: Massless particles from an uncharged, nonrotating hole, \emph{Phys. Rev. D} \textbf{13}, 198--206 (1976).
+
+\bibitem{DasGibbonsMathur}
+S.~R. Das, G.~Gibbons, and S.~D. Mathur, Universality of low energy absorption cross sections for black holes, \emph{Phys. Rev. Lett.} \textbf{78}, 417--419 (1997).
+
+\bibitem{Will2014}
+C.~M. Will, The confrontation between general relativity and experiment, \emph{Living Rev. Relativ.} \textbf{17}, 4 (2014).
+
+\end{thebibliography}
+
+\end{document}
